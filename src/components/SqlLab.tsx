@@ -1,12 +1,16 @@
 /// <reference types="vite/client" />
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 
 type QueryResult = {
   columns: string[];
   values: unknown[][];
+};
+
+type SqlModule = {
+  Database: new () => Database;
 };
 
 const seedSql = `
@@ -24,6 +28,20 @@ INSERT INTO students (name, course) VALUES
 
 const starterQuery = "SELECT * FROM students;";
 
+let sqlModulePromise: Promise<SqlModule> | null = null;
+
+function loadSqlModule(): Promise<SqlModule> {
+  sqlModulePromise ??= initSqlJs({ locateFile: () => wasmUrl });
+  return sqlModulePromise;
+}
+
+async function createSeededDatabase(): Promise<Database> {
+  const SQL = await loadSqlModule();
+  const db = new SQL.Database();
+  db.run(seedSql);
+  return db;
+}
+
 type SqlLabProps = {
   onComplete: () => void;
 };
@@ -33,20 +51,37 @@ export function SqlLab({ onComplete }: SqlLabProps) {
   const [result, setResult] = useState<QueryResult | null>(null);
   const [message, setMessage] = useState("Run the starter query to see sample rows.");
   const [isRunning, setIsRunning] = useState(false);
+  const dbRef = useRef<Database | null>(null);
+  const isMountedRef = useRef(true);
 
-  async function createDatabase(): Promise<Database> {
-    const SQL = await initSqlJs({ locateFile: () => wasmUrl });
-    const db = new SQL.Database();
-    db.run(seedSql);
+  useEffect(() => {
+    return () => {
+      isMountedRef.current = false;
+      dbRef.current?.close();
+      dbRef.current = null;
+    };
+  }, []);
+
+  async function getDatabase(): Promise<Database> {
+    if (dbRef.current) {
+      return dbRef.current;
+    }
+
+    const db = await createSeededDatabase();
+    if (!isMountedRef.current) {
+      db.close();
+      throw new Error("SQL lab closed before the database was ready.");
+    }
+
+    dbRef.current = db;
     return db;
   }
 
   async function runQuery() {
     setIsRunning(true);
-    let db: Database | null = null;
 
     try {
-      db = await createDatabase();
+      const db = await getDatabase();
       const results = db.exec(query);
       const first = results[0];
 
@@ -61,15 +96,18 @@ export function SqlLab({ onComplete }: SqlLabProps) {
       setResult(null);
       setMessage(error instanceof Error ? error.message : "The SQL command could not run.");
     } finally {
-      db?.close();
-      setIsRunning(false);
+      if (isMountedRef.current) {
+        setIsRunning(false);
+      }
     }
   }
 
   function resetQuery() {
     setQuery(starterQuery);
     setResult(null);
-    setMessage("Starter query restored.");
+    dbRef.current?.close();
+    dbRef.current = null;
+    setMessage("Starter query and sample database restored.");
   }
 
   return (
