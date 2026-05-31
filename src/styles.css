@@ -335,6 +335,43 @@ th {
   overflow-x: auto;
 }
 
+.command-lab {
+  display: grid;
+  gap: 12px;
+}
+
+.command-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.terminal-output {
+  background: #101820;
+  border-radius: 8px;
+  color: #edf6f7;
+  min-height: 180px;
+  padding: 14px;
+}
+
+.terminal-output article {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 0;
+}
+
+.terminal-output article:first-child {
+  padding-top: 0;
+}
+
+.terminal-output pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.terminal-output .error pre {
+  color: #ffd0a6;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;

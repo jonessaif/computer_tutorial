@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Concept } from "../types";
+import { CommandLab } from "./CommandLab";
 import { SqlLab } from "./SqlLab";
 
 type PracticePanelProps = {
@@ -16,6 +17,16 @@ export function PracticePanel({ concept, onComplete }: PracticePanelProps) {
         <p className="eyebrow">SQL Lab</p>
         <h2>{practice.prompt}</h2>
         <SqlLab onComplete={onComplete} />
+      </section>
+    );
+  }
+
+  if (practice.type === "command") {
+    return (
+      <section className="panel practice-panel">
+        <p className="eyebrow">Command Lab</p>
+        <h2>{practice.prompt}</h2>
+        <CommandLab onComplete={onComplete} />
       </section>
     );
   }
