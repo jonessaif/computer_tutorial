@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { topicUnits } from "./topics";
 
 describe("topicUnits", () => {
-  const isNonEmptyString = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+  const isNonEmptyString = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 
   const expectUnique = (values: string[]) => {
     expect(new Set(values).size).toBe(values.length);
