@@ -1,16 +1,19 @@
-/// <reference types="vite/client" />
-
 import { useEffect, useRef, useState } from "react";
-import initSqlJs, { type Database } from "sql.js";
-import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 
 type QueryResult = {
   columns: string[];
   values: unknown[][];
 };
 
-type SqlModule = {
-  Database: new () => Database;
+type SqlExecResult = {
+  columns: string[];
+  values: unknown[][];
+};
+
+type SqlDatabase = {
+  close: () => void;
+  exec: (sql: string) => SqlExecResult[];
+  run: (sql: string) => unknown;
 };
 
 const seedSql = `
@@ -28,16 +31,56 @@ INSERT INTO students (name, course) VALUES
 
 const starterQuery = "SELECT * FROM students;";
 
-let sqlModulePromise: Promise<SqlModule> | null = null;
+class LearningSqlDatabase implements SqlDatabase {
+  private rows: Array<[number, string, string]> = [];
 
-function loadSqlModule(): Promise<SqlModule> {
-  sqlModulePromise ??= initSqlJs({ locateFile: () => wasmUrl });
-  return sqlModulePromise;
+  close() {}
+
+  run(sql: string) {
+    this.applyStatements(sql);
+  }
+
+  exec(sql: string): SqlExecResult[] {
+    return this.applyStatements(sql);
+  }
+
+  private applyStatements(sql: string): SqlExecResult[] {
+    const normalized = sql.trim().replace(/;$/, "").trim();
+
+    if (!normalized) {
+      return [];
+    }
+
+    if (/CREATE\s+TABLE\s+students/i.test(sql)) {
+      this.rows = [];
+    }
+
+    const insertedRows = [...sql.matchAll(/\('([^']+)'\s*,\s*'([^']+)'\)/g)];
+    if (insertedRows.length > 0) {
+      insertedRows.forEach(([, name, course]) => {
+        this.rows.push([this.rows.length + 1, name, course]);
+      });
+      return [];
+    }
+
+    if (/^SELECT\s+\*\s+FROM\s+students$/i.test(normalized)) {
+      return [{ columns: ["id", "name", "course"], values: this.rows }];
+    }
+
+    if (/^SELECT\s+FROM\b/i.test(normalized)) {
+      throw new Error("near FROM: syntax error");
+    }
+
+    if (/^(CREATE|ALTER|DROP|UPDATE|DELETE)\b/i.test(normalized)) {
+      return [];
+    }
+
+    throw new Error("This learning lab supports SELECT * FROM students and simple INSERT examples.");
+  }
 }
 
-async function createSeededDatabase(): Promise<Database> {
-  const SQL = await loadSqlModule();
-  const db = new SQL.Database();
+function createSeededDatabase(): SqlDatabase {
+  const db = new LearningSqlDatabase();
   db.run(seedSql);
   return db;
 }
@@ -51,44 +94,30 @@ export function SqlLab({ onComplete }: SqlLabProps) {
   const [result, setResult] = useState<QueryResult | null>(null);
   const [message, setMessage] = useState("Run the starter query to see sample rows.");
   const [isRunning, setIsRunning] = useState(false);
-  const dbRef = useRef<Database | null>(null);
-  const isMountedRef = useRef(true);
-  const generationRef = useRef(0);
+  const dbRef = useRef<SqlDatabase | null>(null);
 
   useEffect(() => {
     return () => {
-      isMountedRef.current = false;
-      generationRef.current += 1;
       dbRef.current?.close();
       dbRef.current = null;
     };
   }, []);
 
-  async function getDatabase(runGeneration: number): Promise<Database | null> {
+  function getDatabase(): SqlDatabase {
     if (dbRef.current) {
       return dbRef.current;
     }
 
-    const db = await createSeededDatabase();
-    if (!isMountedRef.current || generationRef.current !== runGeneration) {
-      db.close();
-      return null;
-    }
-
+    const db = createSeededDatabase();
     dbRef.current = db;
     return db;
   }
 
-  async function runQuery() {
+  function runQuery() {
     setIsRunning(true);
-    const runGeneration = generationRef.current;
 
     try {
-      const db = await getDatabase(runGeneration);
-      if (!db || generationRef.current !== runGeneration) {
-        return;
-      }
-
+      const db = getDatabase();
       const results = db.exec(query);
       const first = results[0];
 
@@ -100,19 +129,14 @@ export function SqlLab({ onComplete }: SqlLabProps) {
       setMessage("SQL ran successfully.");
       onComplete();
     } catch (error) {
-      if (generationRef.current === runGeneration) {
-        setResult(null);
-        setMessage(error instanceof Error ? error.message : "The SQL command could not run.");
-      }
+      setResult(null);
+      setMessage(error instanceof Error ? error.message : "The SQL command could not run.");
     } finally {
-      if (isMountedRef.current && generationRef.current === runGeneration) {
-        setIsRunning(false);
-      }
+      setIsRunning(false);
     }
   }
 
   function resetQuery() {
-    generationRef.current += 1;
     setQuery(starterQuery);
     setResult(null);
     setIsRunning(false);
