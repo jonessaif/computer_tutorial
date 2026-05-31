@@ -17,6 +17,10 @@ describe("App workspace", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: firstConcept.title })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: firstConcept.title })).toBeInTheDocument();
+    expect(screen.getByText("Remember")).toBeInTheDocument();
+    expect(screen.getByText(firstConcept.studyGuide.remember)).toBeInTheDocument();
+    expect(screen.getByText("Exam Tip")).toBeInTheDocument();
+    expect(screen.getByText(firstConcept.studyGuide.examTip)).toBeInTheDocument();
     expect(screen.getByRole("button", { current: "page", name: firstConcept.title })).toBeInTheDocument();
     expect(await screen.findByText(`1/${totalConcepts}`)).toBeInTheDocument();
   });
