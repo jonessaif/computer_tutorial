@@ -305,6 +305,36 @@ th {
   width: 100%;
 }
 
+.sql-lab {
+  display: grid;
+  gap: 10px;
+}
+
+.sql-lab textarea,
+.command-input {
+  border: 1px solid #c8d8dc;
+  border-radius: 8px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  padding: 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lab-message {
+  color: #44545f;
+  margin: 0;
+}
+
+.result-table {
+  overflow-x: auto;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;
