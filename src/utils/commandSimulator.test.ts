@@ -24,13 +24,15 @@ const linuxCases = [
   ["ls", "notes.txt"],
   ["clear", "Screen cleared"],
   ["cp", "copies files"],
+  ["mv", "moves or renames"],
   ["cd", "changes directory"],
   ["mkdir", "creates a directory"],
   ["rmdir", "removes an empty directory"],
   ["rm", "removes files"],
   ["cat", "file contents"],
   ["pwd", "/home/student"],
-  ["date", "IST 2026"]
+  ["date", "IST 2026"],
+  ["time", "measures how long"]
 ] as const;
 
 describe("runCommand", () => {
@@ -84,6 +86,14 @@ describe("runCommand", () => {
     expect(runCommand("DATE").output).toContain("31-05-2026");
     expect(runCommand("date").output).toContain("IST 2026");
     expect(runCommand("DATE").output).not.toBe(runCommand("date").output);
+
+    expect(runCommand("TIME").output).toContain("simulated time");
+    expect(runCommand("time").output).toContain("measures how long");
+    expect(runCommand("TIME").output).not.toBe(runCommand("time").output);
+  });
+
+  it("preserves trimmed user input in the returned command", () => {
+    expect(runCommand("  mv  ").command).toBe("mv");
   });
 
   it.each(["rm -rf /", "ls; shutdown", "$(date)"])("rejects unsafe-looking input %s", (input) => {

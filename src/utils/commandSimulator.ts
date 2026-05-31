@@ -27,13 +27,15 @@ const unixOutputs: Record<string, string> = {
   ls: "notes.txt  dbms.txt  network.txt",
   clear: "Screen cleared in the simulator.",
   cp: "cp copies files. Example: cp notes.txt backup.txt",
+  mv: "mv moves or renames files. Example: mv notes.txt revision.txt",
   cd: "cd changes directory. Example: cd exam",
   mkdir: "mkdir creates a directory. Example: mkdir revision",
   rmdir: "rmdir removes an empty directory. Example: rmdir old",
   rm: "rm removes files. Example: rm temp.txt",
   cat: "cat displays file contents. Example: cat notes.txt",
   pwd: "/home/student",
-  date: "Sun May 31 10:30:00 IST 2026"
+  date: "Sun May 31 10:30:00 IST 2026",
+  time: "time measures how long a command takes to run. Example: time ls"
 };
 
 export function runCommand(input: string): CommandResult {
