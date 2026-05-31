@@ -32,6 +32,42 @@ describe("QuizPanel", () => {
     expect(onAnswered).toHaveBeenCalledWith(true);
   });
 
+  it("resets to a shorter question set after advancing past its length", async () => {
+    const onAnswered = vi.fn();
+    const { rerender } = render(<QuizPanel questions={[question, nextQuestion]} onAnswered={onAnswered} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "CREATE" }));
+    await userEvent.click(screen.getByRole("button", { name: "Try another" }));
+    expect(screen.getByRole("heading", { name: nextQuestion.prompt })).toBeInTheDocument();
+
+    rerender(<QuizPanel questions={[question]} onAnswered={onAnswered} />);
+
+    expect(screen.getByRole("heading", { name: question.prompt })).toBeInTheDocument();
+    expect(screen.queryByText("Correct")).not.toBeInTheDocument();
+  });
+
+  it("does not show try another for a single-question quiz", async () => {
+    const onAnswered = vi.fn();
+    render(<QuizPanel questions={[question]} onAnswered={onAnswered} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "CREATE" }));
+
+    expect(screen.queryByRole("button", { name: "Try another" })).not.toBeInTheDocument();
+  });
+
+  it("disables options after an answer and announces feedback", async () => {
+    const onAnswered = vi.fn();
+    render(<QuizPanel questions={[question]} onAnswered={onAnswered} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "CREATE" }));
+
+    for (const option of question.options) {
+      expect(screen.getByRole("button", { name: option })).toBeDisabled();
+    }
+    expect(screen.getByRole("status")).toHaveTextContent("Correct");
+    expect(screen.getByRole("status")).toHaveTextContent("CREATE defines database objects.");
+  });
+
   it("resets answer state when the question set changes", async () => {
     const onAnswered = vi.fn();
     const { rerender } = render(<QuizPanel questions={[question]} onAnswered={onAnswered} />);

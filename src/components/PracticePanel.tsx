@@ -13,7 +13,7 @@ export function PracticePanel({ concept, onComplete }: PracticePanelProps) {
     return (
       <section className="panel practice-panel">
         <p className="eyebrow">Practice</p>
-        <h2>Mesh Link Calculator</h2>
+        <h2>{practice.prompt}</h2>
         <MeshCalculator onComplete={onComplete} />
       </section>
     );

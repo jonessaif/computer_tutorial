@@ -9,8 +9,10 @@ type QuizPanelProps = {
 export function QuizPanel({ questions, onAnswered }: QuizPanelProps) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
-  const question = questions[index];
+  const safeIndex = Math.min(index, questions.length - 1);
+  const question = questions[safeIndex];
   const isCorrect = selected === question.answer;
+  const hasAnotherQuestion = questions.length > 1;
 
   useEffect(() => {
     setIndex(0);
@@ -39,6 +41,7 @@ export function QuizPanel({ questions, onAnswered }: QuizPanelProps) {
         {question.options.map((option) => (
           <button
             className={selected === option ? "quiz-option selected" : "quiz-option"}
+            disabled={Boolean(selected)}
             key={option}
             onClick={() => answer(option)}
             type="button"
@@ -48,12 +51,18 @@ export function QuizPanel({ questions, onAnswered }: QuizPanelProps) {
         ))}
       </div>
       {selected && (
-        <div className={isCorrect ? "feedback correct" : "feedback incorrect"}>
+        <div
+          aria-live="polite"
+          className={isCorrect ? "feedback correct" : "feedback incorrect"}
+          role="status"
+        >
           <strong>{isCorrect ? "Correct" : "Revise this"}</strong>
           <p>{question.explanation}</p>
-          <button className="secondary-button" onClick={nextQuestion} type="button">
-            Try another
-          </button>
+          {hasAnotherQuestion && (
+            <button className="secondary-button" onClick={nextQuestion} type="button">
+              Try another
+            </button>
+          )}
         </div>
       )}
     </section>
