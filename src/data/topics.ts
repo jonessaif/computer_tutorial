@@ -166,7 +166,12 @@ export const topicUnits: TopicUnit[] = [
         example: "Airbag control is a hard real-time example because late response can be dangerous.",
         practice: {
           type: "matching",
-          prompt: "Match OS types with their defining features."
+          prompt: "Match OS types with their defining features.",
+          items: [
+            { label: "Batch", value: "Runs queued jobs with little user interaction" },
+            { label: "Time-sharing", value: "Lets many users or programs share CPU time interactively" },
+            { label: "Real-time", value: "Responds within strict time limits" }
+          ]
         },
         quiz: [
           {
@@ -276,7 +281,12 @@ export const topicUnits: TopicUnit[] = [
         example: "A student table is relational; a family tree is a simple hierarchical example.",
         practice: {
           type: "matching",
-          prompt: "Match each DBMS data model with its structure."
+          prompt: "Match each DBMS data model with its structure.",
+          items: [
+            { label: "Relational", value: "Tables with rows and columns" },
+            { label: "Hierarchical", value: "Tree of records" },
+            { label: "Network", value: "Records connected by set relationships" }
+          ]
         },
         quiz: [
           {
@@ -408,7 +418,12 @@ export const topicUnits: TopicUnit[] = [
         example: "RTF supports formatting; TXT stores plain text.",
         practice: {
           type: "matching",
-          prompt: "Match each Windows tool with its use."
+          prompt: "Match each Windows tool with its use.",
+          items: [
+            { label: "Notepad", value: "Plain text editing" },
+            { label: "MS Paint", value: "Bitmap image editing" },
+            { label: "Calculator", value: "Arithmetic and scientific calculations" }
+          ]
         },
         quiz: [
           {
@@ -460,13 +475,17 @@ export const topicUnits: TopicUnit[] = [
           "pwd shows the current directory.",
           "ls lists files and folders.",
           "cd changes directory.",
-          "cp copies files."
+          "cp copies files.",
+          "mv moves or renames files and folders.",
+          "rm removes files, so it should be used carefully.",
+          "date displays or sets the system date, and time reports timing information or shell command duration.",
+          "Comparable DOS commands include COPY for copying files, VER for the DOS version, TIME for system time, and DATE for system date."
         ],
         visualType: "simulator",
-        example: "pwd prints the current working directory.",
+        example: "Use ls to list files, mv to rename a file, rm to delete a file, and DOS VER or DATE to compare system information commands.",
         practice: {
           type: "command",
-          prompt: "Try safe Linux and Unix commands in the simulator."
+          prompt: "Try safe Linux and Unix commands and compare them with DOS COPY, VER, TIME, and DATE."
         },
         quiz: [
           {
@@ -475,6 +494,13 @@ export const topicUnits: TopicUnit[] = [
             options: ["pwd", "ls", "cp", "rm"],
             answer: "pwd",
             explanation: "pwd means print working directory."
+          },
+          {
+            id: "mv-command",
+            prompt: "Which Linux/Unix command moves or renames files?",
+            options: ["mv", "pwd", "date", "time"],
+            answer: "mv",
+            explanation: "mv moves a file to another path or renames it in place."
           }
         ]
       }

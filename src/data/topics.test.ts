@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { topicUnits } from "./topics";
 
 describe("topicUnits", () => {
+  const isNonEmptyString = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+
+  const expectUnique = (values: string[]) => {
+    expect(new Set(values).size).toBe(values.length);
+  };
+
   const getConceptText = (unitId: string, conceptId: string) => {
     const unit = topicUnits.find((candidate) => candidate.id === unitId);
     const concept = unit?.concepts.find((candidate) => candidate.id === conceptId);
@@ -25,6 +31,25 @@ describe("topicUnits", () => {
       .toLowerCase();
   };
 
+  const getConceptTeachingWords = (unitId: string, conceptId: string) => {
+    const unit = topicUnits.find((candidate) => candidate.id === unitId);
+    const concept = unit?.concepts.find((candidate) => candidate.id === conceptId);
+
+    expect(concept).toBeDefined();
+
+    return [
+      concept?.title,
+      concept?.summary,
+      ...(concept?.keyPoints ?? []),
+      concept?.example,
+      concept?.practice.prompt,
+      ...(concept?.quiz ?? []).flatMap((question) => [question.prompt, question.answer, question.explanation])
+    ]
+      .join(" ")
+      .toLowerCase()
+      .match(/[a-z0-9]+/g) ?? [];
+  };
+
   it("covers all exam syllabus units", () => {
     expect(topicUnits.map((unit) => unit.id)).toEqual([
       "networking",
@@ -43,6 +68,47 @@ describe("topicUnits", () => {
         expect(concept.keyPoints.length).toBeGreaterThanOrEqual(3);
         expect(concept.practice).toBeDefined();
         expect(concept.quiz.length).toBeGreaterThanOrEqual(1);
+      }
+    }
+  });
+
+  it("keeps topic, concept, and quiz identifiers unique", () => {
+    expectUnique(topicUnits.map((unit) => unit.id));
+    expectUnique(topicUnits.flatMap((unit) => unit.concepts.map((concept) => concept.id)));
+    expectUnique(
+      topicUnits.flatMap((unit) => unit.concepts.flatMap((concept) => concept.quiz.map((question) => question.id)))
+    );
+  });
+
+  it("keeps required display and learning text populated", () => {
+    for (const unit of topicUnits) {
+      expect(isNonEmptyString(unit.title)).toBe(true);
+      expect(isNonEmptyString(unit.summary)).toBe(true);
+
+      for (const concept of unit.concepts) {
+        expect(isNonEmptyString(concept.title)).toBe(true);
+        expect(isNonEmptyString(concept.summary)).toBe(true);
+        expect(isNonEmptyString(concept.example)).toBe(true);
+        expect(concept.keyPoints.every(isNonEmptyString)).toBe(true);
+        expect(isNonEmptyString(concept.practice.prompt)).toBe(true);
+
+        if (concept.practice.type === "matching") {
+          expect((concept.practice.items ?? []).length).toBeGreaterThanOrEqual(1);
+        }
+
+        for (const item of concept.practice.items ?? []) {
+          expect(isNonEmptyString(item.label)).toBe(true);
+          expect(isNonEmptyString(item.value)).toBe(true);
+        }
+
+        for (const question of concept.quiz) {
+          expect(isNonEmptyString(question.prompt)).toBe(true);
+          expect(question.options.length).toBeGreaterThanOrEqual(2);
+          expect(question.options.every(isNonEmptyString)).toBe(true);
+          expect(isNonEmptyString(question.answer)).toBe(true);
+          expect(isNonEmptyString(question.explanation)).toBe(true);
+          expect(question.options).toContain(question.answer);
+        }
       }
     }
   });
@@ -78,6 +144,14 @@ describe("topicUnits", () => {
       "undelete"
     ]) {
       expect(dosText).toContain(command);
+    }
+  });
+
+  it("covers required Linux, Unix, and DOS comparison commands", () => {
+    const commandWords = getConceptTeachingWords("io-linux-unix", "linux-unix-commands");
+
+    for (const command of ["ls", "cd", "pwd", "cp", "mv", "rm", "date", "time", "copy", "ver"]) {
+      expect(commandWords).toContain(command);
     }
   });
 });
