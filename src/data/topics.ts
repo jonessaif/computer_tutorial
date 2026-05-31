@@ -355,13 +355,13 @@ export const topicUnits: TopicUnit[] = [
             "Do not confuse Atomicity with Durability; one is all-or-none, the other is saved-after-commit.",
           diagram: {
             kind: "flow",
-            title: "Reliable Transaction Flow",
+            title: "Transaction Reliability Flow",
             items: [
-              { label: "Start transaction", detail: "A group of database operations begins." },
-              { label: "Atomicity", detail: "All operations complete or none are applied." },
-              { label: "Consistency", detail: "Rules and valid database state are preserved." },
-              { label: "Isolation", detail: "Concurrent transactions do not interfere." },
-              { label: "Durability", detail: "Committed changes survive failure." }
+              { label: "Begin transaction", detail: "A group of related operations starts as one unit of work." },
+              { label: "Run operations", detail: "Atomicity means all required operations complete or none are applied." },
+              { label: "Check valid state", detail: "Consistency keeps rules and database validity intact." },
+              { label: "Protect concurrent work", detail: "Isolation keeps simultaneous transactions from interfering." },
+              { label: "Commit changes", detail: "Durability keeps committed data saved after failure." }
             ]
           }
         },
