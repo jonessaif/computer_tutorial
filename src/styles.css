@@ -239,6 +239,74 @@ textarea {
   gap: 10px;
 }
 
+.diagram-panel h2 {
+  font-size: 1.2rem;
+  margin: 4px 0 12px;
+}
+
+.formula-chip {
+  background: #102331;
+  border-radius: 8px;
+  color: #ffffff;
+  display: inline-block;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-weight: 800;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+}
+
+.diagram-example {
+  background: #eef7f5;
+  border-left: 4px solid #2aa995;
+  border-radius: 6px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+}
+
+.diagram-items {
+  display: grid;
+  gap: 10px;
+}
+
+.diagram-panel.comparison .diagram-items,
+.diagram-panel.command-map .diagram-items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.diagram-item {
+  background: #f6fafb;
+  border: 1px solid #dce8eb;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.diagram-item > span {
+  color: #236f65;
+  font-weight: 800;
+}
+
+.diagram-item p {
+  margin: 0;
+}
+
+.diagram-panel.flow .diagram-item,
+.diagram-panel.stack .diagram-item {
+  align-items: start;
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+
+.diagram-panel.flow .diagram-item > span,
+.diagram-panel.stack .diagram-item > span {
+  background: #236f65;
+  border-radius: 999px;
+  color: #ffffff;
+  display: grid;
+  min-height: 32px;
+  place-items: center;
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -448,6 +516,11 @@ th {
   .learning-grid,
   .progress-strip,
   .revision-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .diagram-panel.comparison .diagram-items,
+  .diagram-panel.command-map .diagram-items {
     grid-template-columns: 1fr;
   }
 
