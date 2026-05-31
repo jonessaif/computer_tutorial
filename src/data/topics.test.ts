@@ -31,7 +31,7 @@ describe("topicUnits", () => {
       .toLowerCase();
   };
 
-  const getConceptTeachingWords = (unitId: string, conceptId: string) => {
+  const getConceptTeachingSegments = (unitId: string, conceptId: string) => {
     const unit = topicUnits.find((candidate) => candidate.id === unitId);
     const concept = unit?.concepts.find((candidate) => candidate.id === conceptId);
 
@@ -45,9 +45,14 @@ describe("topicUnits", () => {
       concept?.practice.prompt,
       ...(concept?.quiz ?? []).flatMap((question) => [question.prompt, question.answer, question.explanation])
     ]
-      .join(" ")
-      .toLowerCase()
-      .match(/[a-z0-9]+/g) ?? [];
+      .filter(isNonEmptyString)
+      .map((segment) => segment.toLowerCase());
+  };
+
+  const getConceptTeachingWords = (unitId: string, conceptId: string) => {
+    const teachingText = getConceptTeachingSegments(unitId, conceptId).join(" ");
+
+    return teachingText.match(/[a-z0-9]+/g) ?? [];
   };
 
   it("covers all exam syllabus units", () => {
@@ -125,7 +130,7 @@ describe("topicUnits", () => {
   });
 
   it("covers required internal and external DOS commands", () => {
-    const dosText = getConceptText("sql-dos", "dos-commands");
+    const dosCommandWords = getConceptTeachingWords("sql-dos", "dos-commands");
 
     for (const command of [
       "dir",
@@ -143,15 +148,24 @@ describe("topicUnits", () => {
       "xcopy",
       "undelete"
     ]) {
-      expect(dosText).toContain(command);
+      expect(dosCommandWords).toContain(command);
     }
   });
 
   it("covers required Linux, Unix, and DOS comparison commands", () => {
     const commandWords = getConceptTeachingWords("io-linux-unix", "linux-unix-commands");
 
-    for (const command of ["ls", "cd", "pwd", "cp", "mv", "rm", "date", "time", "copy", "ver"]) {
+    for (const command of ["ls", "cd", "pwd", "cp", "mv", "rm", "date", "time"]) {
       expect(commandWords).toContain(command);
+    }
+
+    const dosComparisonText = getConceptTeachingSegments("io-linux-unix", "linux-unix-commands")
+      .filter((segment) => segment.includes("dos"))
+      .join(" ");
+    const dosComparisonWords = dosComparisonText.match(/[a-z0-9]+/g) ?? [];
+
+    for (const command of ["copy", "ver", "time", "date"]) {
+      expect(dosComparisonWords).toContain(command);
     }
   });
 });
