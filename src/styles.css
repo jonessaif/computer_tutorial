@@ -223,6 +223,88 @@ th {
   white-space: nowrap;
 }
 
+.quiz-panel h2,
+.practice-panel h2 {
+  font-size: 1.05rem;
+  margin-top: 4px;
+}
+
+.quiz-options,
+.practice-list {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-option,
+.primary-button,
+.secondary-button {
+  border: 1px solid #c8d8dc;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 10px 12px;
+}
+
+.quiz-option {
+  background: #ffffff;
+  color: #16202a;
+  text-align: left;
+}
+
+.quiz-option:hover,
+.quiz-option.selected {
+  border-color: #2aa995;
+  background: #eef8f6;
+}
+
+.primary-button {
+  background: #236f65;
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: #ffffff;
+  color: #236f65;
+}
+
+.feedback {
+  border-radius: 8px;
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.feedback.correct {
+  background: #ecf8ef;
+  color: #1d6933;
+}
+
+.feedback.incorrect {
+  background: #fff3e5;
+  color: #8a4b05;
+}
+
+.practice-row {
+  align-items: center;
+  background: #f6fafb;
+  border: 1px solid #dce8eb;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.calculator {
+  display: grid;
+  gap: 10px;
+}
+
+.calculator input {
+  border: 1px solid #c8d8dc;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;

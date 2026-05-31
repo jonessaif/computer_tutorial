@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { ConceptPanel } from "./components/ConceptPanel";
+import { PracticePanel } from "./components/PracticePanel";
 import { ProgressSummary } from "./components/ProgressSummary";
+import { QuizPanel } from "./components/QuizPanel";
 import { Sidebar } from "./components/Sidebar";
 import { VisualAid } from "./components/VisualAid";
 import { topicUnits } from "./data/topics";
-import { loadProgress, markConceptStudied } from "./utils/progress";
+import { loadProgress, markConceptStudied, markPracticeCompleted, recordQuizAttempt } from "./utils/progress";
 
 export default function App() {
   const firstUnit = topicUnits[0];
@@ -30,6 +32,14 @@ export default function App() {
     setSelectedConceptId(conceptId);
   }
 
+  function handlePracticeComplete() {
+    setProgress(markPracticeCompleted(selectedConcept.id));
+  }
+
+  function handleQuizAnswered(isCorrect: boolean) {
+    setProgress(recordQuizAttempt(isCorrect));
+  }
+
   return (
     <div className="app-shell">
       <Sidebar units={topicUnits} selectedConceptId={selectedConcept.id} onSelectConcept={handleSelectConcept} />
@@ -43,6 +53,8 @@ export default function App() {
         <div className="learning-grid">
           <ConceptPanel concept={selectedConcept} />
           <VisualAid concept={selectedConcept} />
+          <PracticePanel concept={selectedConcept} onComplete={handlePracticeComplete} />
+          <QuizPanel questions={selectedConcept.quiz} onAnswered={handleQuizAnswered} />
         </div>
       </main>
     </div>
