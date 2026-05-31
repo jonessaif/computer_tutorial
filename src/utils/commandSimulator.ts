@@ -4,8 +4,8 @@ export type CommandResult = {
   kind: "success" | "info" | "error";
 };
 
-const outputs: Record<string, string> = {
-  DIR: " Directory of C:\\\\STUDENTS\\n\\nNOTES    TXT\\nDBMS     TXT\\nNETWORK  TXT",
+const dosOutputs: Record<string, string> = {
+  DIR: " Directory of C:\\STUDENTS\n\nNOTES    TXT\nDBMS     TXT\nNETWORK  TXT",
   CLS: "Screen cleared in the simulator.",
   COPY: "COPY duplicates one or more files. Example: COPY NOTES.TXT BACKUP.TXT",
   CD: "CD changes the current directory. Example: CD STUDENTS",
@@ -20,7 +20,10 @@ const outputs: Record<string, string> = {
   CHKDSK: "CHKDSK checks a disk and displays a status report.",
   ATTRIB: "ATTRIB displays or changes file attributes.",
   XCOPY: "XCOPY copies files and directory trees.",
-  UNDELETE: "UNDELETE attempts to recover deleted files in older DOS systems.",
+  UNDELETE: "UNDELETE attempts to recover deleted files in older DOS systems."
+};
+
+const unixOutputs: Record<string, string> = {
   ls: "notes.txt  dbms.txt  network.txt",
   clear: "Screen cleared in the simulator.",
   cp: "cp copies files. Example: cp notes.txt backup.txt",
@@ -43,8 +46,7 @@ export function runCommand(input: string): CommandResult {
     };
   }
 
-  const normalized = outputs[command] ? command : command.toUpperCase();
-  const output = outputs[normalized] ?? outputs[command.toLowerCase()];
+  const output = unixOutputs[command] ?? dosOutputs[command.toUpperCase()];
 
   if (!output) {
     return {
