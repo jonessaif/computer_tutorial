@@ -58,6 +58,57 @@ describe("progress helpers", () => {
     });
   });
 
+  it("deduplicates stored progress IDs while preserving first-seen order", () => {
+    localStorage.setItem(
+      "cs-exam-lab-progress",
+      JSON.stringify({
+        studiedConceptIds: ["acid-properties", "bases", "acid-properties"],
+        completedPracticeIds: [
+          "acid-practice",
+          "acid-practice",
+          "base-practice"
+        ],
+        quizAttempts: 2,
+        correctQuizAnswers: 1
+      })
+    );
+
+    expect(loadProgress()).toEqual({
+      studiedConceptIds: ["acid-properties", "bases"],
+      completedPracticeIds: ["acid-practice", "base-practice"],
+      quizAttempts: 2,
+      correctQuizAnswers: 1
+    });
+
+    expect(markConceptStudied("acid-properties").studiedConceptIds).toEqual([
+      "acid-properties",
+      "bases"
+    ]);
+    expect(markPracticeCompleted("acid-practice").completedPracticeIds).toEqual([
+      "acid-practice",
+      "base-practice"
+    ]);
+  });
+
+  it("normalizes negative and fractional quiz counts", () => {
+    localStorage.setItem(
+      "cs-exam-lab-progress",
+      JSON.stringify({
+        studiedConceptIds: [],
+        completedPracticeIds: [],
+        quizAttempts: -1,
+        correctQuizAnswers: 1.5
+      })
+    );
+
+    expect(loadProgress()).toEqual({
+      studiedConceptIds: [],
+      completedPracticeIds: [],
+      quizAttempts: 0,
+      correctQuizAnswers: 0
+    });
+  });
+
   it("returns independent empty progress objects", () => {
     const first = loadProgress();
     const second = loadProgress();
@@ -90,5 +141,29 @@ describe("progress helpers", () => {
 
     expect(progress.studiedConceptIds).toEqual(["acid-properties"]);
     expect(loadProgress().studiedConceptIds).toEqual(["acid-properties"]);
+  });
+
+  it("falls back to memory storage when browser storage throws on load", () => {
+    localStorage.setItem(
+      "cs-exam-lab-progress",
+      JSON.stringify({
+        studiedConceptIds: ["acid-properties"],
+        completedPracticeIds: [],
+        quizAttempts: 1,
+        correctQuizAnswers: 1
+      })
+    );
+    localStorage.getItem = function getItem() {
+      throw new Error("Storage is unavailable");
+    };
+
+    expect(loadProgress()).toEqual({
+      studiedConceptIds: [],
+      completedPracticeIds: [],
+      quizAttempts: 0,
+      correctQuizAnswers: 0
+    });
+    expect(markConceptStudied("bases").studiedConceptIds).toEqual(["bases"]);
+    expect(loadProgress().studiedConceptIds).toEqual(["bases"]);
   });
 });

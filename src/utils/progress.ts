@@ -100,13 +100,25 @@ function ensureStorage(): Storage {
 let progressStorage = ensureStorage();
 
 function normalizeIdList(value: unknown): string[] {
-  return Array.isArray(value)
-    ? value.filter((item): item is string => typeof item === "string")
-    : [];
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  const seenIds = new Set<string>();
+  return value.filter((item): item is string => {
+    if (typeof item !== "string" || seenIds.has(item)) {
+      return false;
+    }
+
+    seenIds.add(item);
+    return true;
+  });
 }
 
 function normalizeCount(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+  return typeof value === "number" && Number.isInteger(value) && value >= 0
+    ? value
+    : 0;
 }
 
 function normalizeProgress(value: unknown): ProgressState {
