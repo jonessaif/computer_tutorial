@@ -17,6 +17,21 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "A college lab uses LAN, city cable internet can use MAN, and the internet is a WAN.",
+        studyGuide: {
+          definition: "A network category describes the geographic area covered by connected computers.",
+          remember: "LAN is small, MAN is city-sized, WAN is very wide.",
+          examTip: "If the question says building, lab, or office, choose LAN.",
+          commonMistake: "Do not call the internet a LAN just because you access it from one room.",
+          diagram: {
+            kind: "comparison",
+            title: "LAN vs MAN vs WAN",
+            items: [
+              { label: "LAN", detail: "Room, lab, office, or building." },
+              { label: "MAN", detail: "City or large campus area." },
+              { label: "WAN", detail: "Country, world, or internet-scale connection." }
+            ]
+          }
+        },
         practice: {
           type: "matching",
           prompt: "Match each network category with its coverage area.",
@@ -50,6 +65,27 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "diagram",
         example: "For 5 nodes in mesh topology, links = 5(5-1)/2 = 10.",
+        studyGuide: {
+          definition: "A topology is the physical or logical arrangement of devices in a network.",
+          remember: "Star has a center, bus has a backbone, ring has a loop, mesh has many links.",
+          examTip: "For mesh links, use n(n-1)/2 when every device connects to every other device.",
+          commonMistake:
+            "Do not confuse star and mesh; star depends on one central hub, mesh has direct links between devices.",
+          diagram: {
+            kind: "formula",
+            title: "Mesh Link Formula",
+            items: [
+              { label: "Mesh", detail: "Every device connects to every other device." },
+              { label: "Star", detail: "All devices connect through a central hub or switch." },
+              { label: "Bus", detail: "Devices share one backbone cable with terminators." },
+              { label: "Ring", detail: "Devices form a loop and may pass a token." },
+              { label: "Tree", detail: "Devices are arranged in hierarchy." },
+              { label: "Hybrid", detail: "Two or more topology types are combined." }
+            ],
+            formula: "n(n-1)/2",
+            example: "For 5 nodes: 5(5-1)/2 = 10 links"
+          }
+        },
         practice: {
           type: "calculator",
           prompt: "Use the mesh formula n(n-1)/2 to calculate links."
@@ -76,6 +112,21 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "A direct cable between two computers is point-to-point; a shared bus is multi-point.",
+        studyGuide: {
+          definition: "Line configuration describes how communication links are shared between devices.",
+          remember: "Point-to-point means two devices; multi-point means many share one link.",
+          examTip: "Dedicated link usually means point-to-point.",
+          commonMistake:
+            "Do not confuse line configuration with topology; it describes link sharing, not the full network shape.",
+          diagram: {
+            kind: "comparison",
+            title: "Point-to-Point vs Multi-Point",
+            items: [
+              { label: "Point-to-point", detail: "Exactly two devices use a dedicated link." },
+              { label: "Multi-point", detail: "More than two devices share the same link." }
+            ]
+          }
+        },
         practice: {
           type: "classification",
           prompt: "Classify examples as point-to-point or multi-point."
@@ -101,6 +152,21 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "Keyboard input is simplex, walkie-talkie is half-duplex, and a phone call is full-duplex.",
+        studyGuide: {
+          definition: "Transmission mode describes the direction in which data can travel.",
+          remember: "Simplex is one-way, half-duplex is two-way one-at-a-time, full-duplex is two-way together.",
+          examTip: "Walkie-talkie usually means half-duplex; phone call usually means full-duplex.",
+          commonMistake: "Do not say half-duplex cannot send both ways; it can, just not simultaneously.",
+          diagram: {
+            kind: "flow",
+            title: "Direction Of Communication",
+            items: [
+              { label: "Simplex", detail: "Data moves from sender to receiver only." },
+              { label: "Half-duplex", detail: "Both sides can send, but one side sends at a time." },
+              { label: "Full-duplex", detail: "Both sides can send and receive at the same time." }
+            ]
+          }
+        },
         practice: {
           type: "flashcards",
           prompt: "Review examples of simplex, half-duplex, and full-duplex communication."
@@ -135,6 +201,23 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "When an app opens a file, the OS coordinates storage access through a file system such as FAT or NTFS.",
+        studyGuide: {
+          definition: "An operating system is system software that controls hardware and provides services to programs.",
+          remember: "User apps ask the OS; the kernel manages the hardware.",
+          examTip: "Kernel is the core part of the OS and is a common one-mark answer.",
+          commonMistake: "Do not call every visible window the kernel; the kernel is the internal core.",
+          diagram: {
+            kind: "stack",
+            title: "OS Control Layers",
+            items: [
+              { label: "User", detail: "Works with applications through the interface." },
+              { label: "Application", detail: "Requests services such as files, memory, and devices." },
+              { label: "OS Services", detail: "Manage processes, memory, files, and devices." },
+              { label: "Kernel", detail: "Core control program that talks to hardware." },
+              { label: "Hardware", detail: "CPU, memory, storage, and I/O devices." }
+            ]
+          }
+        },
         practice: {
           type: "classification",
           prompt: "Classify OS responsibilities such as process, memory, and file management."
@@ -165,6 +248,26 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "timeline",
         example: "Airbag control is hard real-time; video streaming is soft real-time because delay affects quality but is not usually dangerous.",
+        studyGuide: {
+          definition: "OS types describe how a system schedules work and responds to users or events.",
+          remember:
+            "Batch queues jobs, multiprogramming keeps CPU busy, time-sharing feels interactive, real-time has deadlines.",
+          examTip:
+            "Hard real-time means missing a deadline can be system failure; soft real-time means quality reduces.",
+          commonMistake: "Do not treat all real-time systems as equally strict.",
+          diagram: {
+            kind: "flow",
+            title: "OS Evolution And Types",
+            items: [
+              { label: "No OS", detail: "Users controlled hardware directly." },
+              { label: "Batch", detail: "Jobs were collected and run in groups." },
+              { label: "Multiprogramming", detail: "Several programs stayed in memory to improve CPU use." },
+              { label: "Time-sharing", detail: "CPU time was shared for interactive response." },
+              { label: "Real-time", detail: "Responses must happen within deadline limits." },
+              { label: "Distributed/Parallel", detail: "Multiple computers or processors work together." }
+            ]
+          }
+        },
         practice: {
           type: "matching",
           prompt: "Match OS types with their defining features.",
@@ -202,6 +305,22 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "Student records are data; MySQL or SQLite can be used as DBMS software.",
+        studyGuide: {
+          definition: "A database stores related data; a DBMS is software that creates, manages, and queries it.",
+          remember: "Data is the stored facts; DBMS is the manager.",
+          examTip: "Banking, college records, booking, and inventory are common DBMS application examples.",
+          commonMistake: "Do not call a single table the DBMS; the DBMS is software.",
+          diagram: {
+            kind: "relationship",
+            title: "Application, DBMS, And Database",
+            items: [
+              { label: "Application", detail: "Screen or program used by people." },
+              { label: "DBMS", detail: "Software that manages database operations." },
+              { label: "Database", detail: "Organized collection of related data." },
+              { label: "Tables", detail: "Rows and columns that store records in a relational database." }
+            ]
+          }
+        },
         practice: {
           type: "classification",
           prompt: "Classify examples as database, DBMS, or application."
@@ -228,6 +347,24 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "In a money transfer, debit and credit should both happen or both fail.",
+        studyGuide: {
+          definition: "ACID properties explain how database transactions remain reliable.",
+          remember: "Atomicity all-or-none, Consistency valid, Isolation separate, Durability saved.",
+          examTip: "Power failure after commit points to Durability.",
+          commonMistake:
+            "Do not confuse Atomicity with Durability; one is all-or-none, the other is saved-after-commit.",
+          diagram: {
+            kind: "flow",
+            title: "Reliable Transaction Flow",
+            items: [
+              { label: "Start transaction", detail: "A group of database operations begins." },
+              { label: "Atomicity", detail: "All operations complete or none are applied." },
+              { label: "Consistency", detail: "Rules and valid database state are preserved." },
+              { label: "Isolation", detail: "Concurrent transactions do not interfere." },
+              { label: "Durability", detail: "Committed changes survive failure." }
+            ]
+          }
+        },
         practice: {
           type: "flashcards",
           prompt: "Review each ACID property with a transaction example."
@@ -254,6 +391,24 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "table",
         example: "In Students(id, name, email), id can be the primary key and email can be unique.",
+        studyGuide: {
+          definition: "Schema and metadata describe structure; keys identify or constrain rows.",
+          remember:
+            "Schema is structure, metadata is data about data, primary key identifies, unique key prevents duplicates.",
+          examTip: "Primary key cannot be null and uniquely identifies each row.",
+          commonMistake:
+            "Do not assume every unique key is the primary key; a table can have multiple unique keys.",
+          diagram: {
+            kind: "relationship",
+            title: "Structure And Row Identity",
+            items: [
+              { label: "Schema", detail: "Defines tables, columns, data types, and relationships." },
+              { label: "Metadata", detail: "Information about data, such as column names and types." },
+              { label: "Primary key", detail: "Main unique, non-null row identifier." },
+              { label: "Unique key", detail: "Prevents duplicate values in a column or column set." }
+            ]
+          }
+        },
         practice: {
           type: "classification",
           prompt: "Identify primary key, unique key, schema, and metadata examples."
@@ -280,6 +435,22 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "A student table is relational; a family tree is a simple hierarchical example.",
+        studyGuide: {
+          definition: "A data model describes the logical structure used to organize data.",
+          remember: "Relational tables, hierarchical tree, network graph, object-oriented objects.",
+          examTip: "Tables with rows and columns means relational model.",
+          commonMistake: "Do not mix the network data model with computer networking.",
+          diagram: {
+            kind: "comparison",
+            title: "DBMS Data Model Shapes",
+            items: [
+              { label: "Relational", detail: "Tables made of rows and columns." },
+              { label: "Hierarchical", detail: "Parent-child tree of records." },
+              { label: "Network", detail: "Records connected through set relationships." },
+              { label: "Object-oriented", detail: "Persistent objects with data and behavior." }
+            ]
+          }
+        },
         practice: {
           type: "matching",
           prompt: "Match each DBMS data model with its structure.",
@@ -318,6 +489,20 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "sql",
         example: "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT);",
+        studyGuide: {
+          definition: "SQL is the language used to define and manipulate relational database data.",
+          remember: "DDL changes structure; DML changes or reads data.",
+          examTip: "CREATE, ALTER, and DROP are DDL; SELECT, INSERT, UPDATE, and DELETE are DML.",
+          commonMistake: "Do not put SELECT in DDL; SELECT is DML because it works with data.",
+          diagram: {
+            kind: "comparison",
+            title: "DDL vs DML",
+            items: [
+              { label: "DDL", detail: "CREATE, ALTER, and DROP define or change database objects." },
+              { label: "DML", detail: "SELECT, INSERT, UPDATE, and DELETE work with table data." }
+            ]
+          }
+        },
         practice: {
           type: "sql",
           prompt: "Run SQL commands against a sample student database."
@@ -346,6 +531,24 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "simulator",
         example: "DIR shows directory contents; TIME and DATE show system time/date; XCOPY copies directory trees.",
+        studyGuide: {
+          definition: "MS-DOS commands are text commands used to manage files, folders, and system information.",
+          remember: "Internal commands are built in; external commands are separate utilities.",
+          examTip: "DIR lists files; FORMAT prepares a disk; VER shows version.",
+          commonMistake: "Do not treat FORMAT as internal just because it is common.",
+          diagram: {
+            kind: "command-map",
+            title: "DOS Command Groups",
+            items: [
+              { label: "File and folder", detail: "DIR, COPY, CD, MD, RD, DEL, and TYPE manage files and directories." },
+              { label: "System information", detail: "VER, TIME, and DATE show version, time, and date." },
+              {
+                label: "External utilities",
+                detail: "FORMAT, CHKDSK, ATTRIB, XCOPY, and UNDELETE are separate utility commands."
+              }
+            ]
+          }
+        },
         practice: {
           type: "command",
           prompt: "Try safe DOS commands and classify them as internal or external."
@@ -387,6 +590,25 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "cards",
         example: "Copy text in WordPad and paste it into Notepad using the clipboard.",
+        studyGuide: {
+          definition:
+            "Windows features provide a graphical way to run apps, manage data, and combine work between programs.",
+          remember: "GUI is visual control, multitasking runs many apps, clipboard moves data, OLE links objects.",
+          examTip: "WYSIWYG means screen output resembles final output.",
+          commonMistake:
+            "Do not confuse clipboard with Recycle Bin; clipboard is temporary copied or cut data.",
+          diagram: {
+            kind: "relationship",
+            title: "Windows Feature Map",
+            items: [
+              { label: "GUI", detail: "Uses windows, icons, menus, and pointer controls." },
+              { label: "Multitasking", detail: "Runs multiple programs at the same time." },
+              { label: "Clipboard", detail: "Temporarily stores cut or copied data." },
+              { label: "OLE", detail: "Links or embeds objects between applications." },
+              { label: "WYSIWYG", detail: "Screen view resembles final output." }
+            ]
+          }
+        },
         practice: {
           type: "flashcards",
           prompt: "Review Windows feature terms and examples."
@@ -417,6 +639,26 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "table",
         example: "RTF supports formatting; TXT stores plain text.",
+        studyGuide: {
+          definition: "Standard Windows tools are built-in utilities for text, drawing, files, and calculations.",
+          remember: "Notepad plain text, WordPad rich text, Paint bitmap, Calculator arithmetic.",
+          examTip: "TXT is plain text; RTF supports formatting; BMP is bitmap image.",
+          commonMistake: "Do not say Notepad supports rich formatting like WordPad.",
+          diagram: {
+            kind: "comparison",
+            title: "Windows Tools And Uses",
+            items: [
+              { label: "My Computer", detail: "Access drives and files." },
+              { label: "Recycle Bin", detail: "Temporarily stores deleted files." },
+              { label: "Taskbar", detail: "Shows open apps and quick access controls." },
+              { label: "Start Menu", detail: "Opens programs and system options." },
+              { label: "Notepad", detail: "Edits plain TXT files." },
+              { label: "WordPad", detail: "Edits richer RTF text." },
+              { label: "MS Paint", detail: "Creates and edits bitmap images." },
+              { label: "Calculator", detail: "Performs calculations." }
+            ]
+          }
+        },
         practice: {
           type: "matching",
           prompt: "Match each Windows tool with its use.",
@@ -454,6 +696,21 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "table",
         example: "A printer is output because it produces information from the computer.",
+        studyGuide: {
+          definition: "I/O devices let a computer receive input, produce output, or do both.",
+          remember: "Input goes into the computer; output comes out from it.",
+          examTip: "Touchscreen is both input and output.",
+          commonMistake: "Do not classify a monitor as input just because users look at it.",
+          diagram: {
+            kind: "comparison",
+            title: "Input, Output, And Both",
+            items: [
+              { label: "Input", detail: "Keyboard, mouse, scanner, and microphone send data in." },
+              { label: "Output", detail: "Monitor, printer, speaker, and projector show or produce results." },
+              { label: "Both", detail: "Touchscreen can display output and accept touch input." }
+            ]
+          }
+        },
         practice: {
           type: "classification",
           prompt: "Classify devices as input, output, or both."
@@ -484,6 +741,29 @@ export const topicUnits: TopicUnit[] = [
         ],
         visualType: "simulator",
         example: "Use ls to list files, mv to rename a file, rm to delete a file, and DOS VER or DATE to compare system information commands.",
+        studyGuide: {
+          definition:
+            "Linux and Unix commands are shell commands for navigating, viewing, copying, moving, and removing files.",
+          remember: "pwd where am I, ls what is here, cd go there, cp copy, mv move, rm remove.",
+          examTip: "pwd means print working directory.",
+          commonMistake: "Do not use rm casually; it removes files.",
+          diagram: {
+            kind: "command-map",
+            title: "Linux, Unix, And DOS Command Map",
+            items: [
+              {
+                label: "Navigation",
+                detail: "pwd shows the current directory, cd changes directory, and ls lists files."
+              },
+              { label: "File operations", detail: "cp copies, mv moves or renames, and rm removes files." },
+              {
+                label: "System information",
+                detail: "date displays date and time can measure command duration."
+              },
+              { label: "DOS comparison", detail: "COPY, VER, TIME, and DATE are comparable DOS commands." }
+            ]
+          }
+        },
         practice: {
           type: "command",
           prompt: "Try safe Linux and Unix commands and compare them with DOS COPY, VER, TIME, and DATE."
