@@ -129,10 +129,12 @@ export const topicUnits: TopicUnit[] = [
         keyPoints: [
           "The OS works as a control program.",
           "The kernel is the core part of the OS.",
-          "The OS manages processes, memory, files, and devices."
+          "The OS manages processes, memory, files, and devices.",
+          "OS evolution moved from serial processing to batch systems, multiprogramming, time-sharing, and modern networked systems.",
+          "File systems such as FAT and NTFS organize files on storage devices."
         ],
         visualType: "cards",
-        example: "When an app opens a file, the OS coordinates storage access and permissions.",
+        example: "When an app opens a file, the OS coordinates storage access through a file system such as FAT or NTFS.",
         practice: {
           type: "classification",
           prompt: "Classify OS responsibilities such as process, memory, and file management."
@@ -153,6 +155,8 @@ export const topicUnits: TopicUnit[] = [
         summary: "Different OS types solve different scheduling and response needs.",
         keyPoints: [
           "Batch systems run jobs with little user interaction.",
+          "Multiprogramming keeps several programs in memory so the CPU can switch work when one program waits.",
+          "Spooling stores input or output jobs in a queue, commonly for printers and batch processing devices.",
           "Time-sharing systems provide interactive multitasking.",
           "Real-time systems respond within strict time limits.",
           "Parallel systems use tightly coupled processors.",
@@ -323,15 +327,17 @@ export const topicUnits: TopicUnit[] = [
         summary: "DOS commands help manage files, folders, and system information.",
         keyPoints: [
           "Internal commands are built into the command interpreter.",
+          "Common internal commands include DIR, CLS, COPY, CD, MD, RD, DEL, TYPE, and VER.",
+          "DIR lists files and folders, CLS clears the screen, and VER shows the DOS version.",
+          "COPY copies files, CD changes directories, MD creates directories, RD removes directories, DEL deletes files, and TYPE displays file contents.",
           "External commands are separate executable utilities.",
-          "DIR lists files and folders.",
-          "COPY copies files from one path to another."
+          "Common external commands include FORMAT, CHKDSK, ATTRIB, XCOPY, and UNDELETE."
         ],
         visualType: "simulator",
-        example: "DIR shows directory contents; VER shows the DOS version.",
+        example: "DIR shows directory contents; XCOPY copies directory trees; CHKDSK checks disk status.",
         practice: {
           type: "command",
-          prompt: "Try safe DOS commands in the simulator."
+          prompt: "Try safe DOS commands and classify them as internal or external."
         },
         quiz: [
           {
@@ -340,6 +346,13 @@ export const topicUnits: TopicUnit[] = [
             options: ["DIR", "CLS", "VER", "TYPE"],
             answer: "DIR",
             explanation: "DIR displays the contents of the current directory."
+          },
+          {
+            id: "format-command",
+            prompt: "Which DOS command prepares a disk for use?",
+            options: ["FORMAT", "CLS", "TYPE", "VER"],
+            answer: "FORMAT",
+            explanation: "FORMAT is an external DOS command used to prepare a disk."
           }
         ]
       }
