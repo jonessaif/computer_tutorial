@@ -53,24 +53,26 @@ export function SqlLab({ onComplete }: SqlLabProps) {
   const [isRunning, setIsRunning] = useState(false);
   const dbRef = useRef<Database | null>(null);
   const isMountedRef = useRef(true);
+  const generationRef = useRef(0);
 
   useEffect(() => {
     return () => {
       isMountedRef.current = false;
+      generationRef.current += 1;
       dbRef.current?.close();
       dbRef.current = null;
     };
   }, []);
 
-  async function getDatabase(): Promise<Database> {
+  async function getDatabase(runGeneration: number): Promise<Database | null> {
     if (dbRef.current) {
       return dbRef.current;
     }
 
     const db = await createSeededDatabase();
-    if (!isMountedRef.current) {
+    if (!isMountedRef.current || generationRef.current !== runGeneration) {
       db.close();
-      throw new Error("SQL lab closed before the database was ready.");
+      return null;
     }
 
     dbRef.current = db;
@@ -79,9 +81,14 @@ export function SqlLab({ onComplete }: SqlLabProps) {
 
   async function runQuery() {
     setIsRunning(true);
+    const runGeneration = generationRef.current;
 
     try {
-      const db = await getDatabase();
+      const db = await getDatabase(runGeneration);
+      if (!db || generationRef.current !== runGeneration) {
+        return;
+      }
+
       const results = db.exec(query);
       const first = results[0];
 
@@ -93,18 +100,22 @@ export function SqlLab({ onComplete }: SqlLabProps) {
       setMessage("SQL ran successfully.");
       onComplete();
     } catch (error) {
-      setResult(null);
-      setMessage(error instanceof Error ? error.message : "The SQL command could not run.");
+      if (generationRef.current === runGeneration) {
+        setResult(null);
+        setMessage(error instanceof Error ? error.message : "The SQL command could not run.");
+      }
     } finally {
-      if (isMountedRef.current) {
+      if (isMountedRef.current && generationRef.current === runGeneration) {
         setIsRunning(false);
       }
     }
   }
 
   function resetQuery() {
+    generationRef.current += 1;
     setQuery(starterQuery);
     setResult(null);
+    setIsRunning(false);
     dbRef.current?.close();
     dbRef.current = null;
     setMessage("Starter query and sample database restored.");
@@ -134,8 +145,8 @@ export function SqlLab({ onComplete }: SqlLabProps) {
           <table>
             <thead>
               <tr>
-                {result.columns.map((column) => (
-                  <th key={column}>{column}</th>
+                {result.columns.map((column, columnIndex) => (
+                  <th key={`${column}-${columnIndex}`}>{column}</th>
                 ))}
               </tr>
             </thead>

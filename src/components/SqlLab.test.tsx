@@ -1,13 +1,14 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SqlLab } from "./SqlLab";
 
 const sqlMock = vi.hoisted(() => {
   type StudentRow = [number, string, string];
+  type SqlModule = { Database: typeof MockDatabase };
 
   const createdDatabases: MockDatabase[] = [];
   const initSqlJs = vi.fn();
+  let moduleValue: SqlModule;
 
   class MockDatabase {
     rows: StudentRow[] = [];
@@ -47,15 +48,30 @@ const sqlMock = vi.hoisted(() => {
     }
   }
 
-  initSqlJs.mockResolvedValue({ Database: MockDatabase });
+  moduleValue = { Database: MockDatabase };
+  initSqlJs.mockResolvedValue(moduleValue);
 
   return {
     createdDatabases,
     initSqlJs,
+    moduleValue,
     reset() {
       createdDatabases.length = 0;
       initSqlJs.mockClear();
-      initSqlJs.mockResolvedValue({ Database: MockDatabase });
+      initSqlJs.mockResolvedValue(moduleValue);
+    },
+    useDeferredInit() {
+      let resolveInit!: (module: SqlModule) => void;
+      initSqlJs.mockReturnValueOnce(
+        new Promise<SqlModule>((resolve) => {
+          resolveInit = resolve;
+        })
+      );
+      return {
+        resolve() {
+          resolveInit(moduleValue);
+        }
+      };
     }
   };
 });
@@ -68,9 +84,13 @@ vi.mock("sql.js/dist/sql-wasm.wasm?url", () => ({
   default: "mock-sql-wasm.wasm"
 }));
 
+let SqlLab: typeof import("./SqlLab").SqlLab;
+
 describe("SqlLab", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    vi.resetModules();
     sqlMock.reset();
+    ({ SqlLab } = await import("./SqlLab"));
   });
 
   it("persists database changes between successful runs and caches sql.js initialization", async () => {
@@ -143,6 +163,26 @@ describe("SqlLab", () => {
 
     unmount();
 
+    expect(sqlMock.createdDatabases[0].close).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignores a pending first run after reset invalidates it", async () => {
+    const deferredInit = sqlMock.useDeferredInit();
+    const onComplete = vi.fn();
+    render(<SqlLab onComplete={onComplete} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Run SQL" }));
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("Starter query and sample database restored.");
+
+    deferredInit.resolve();
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "Run SQL" })).toBeEnabled());
+
+    expect(screen.getByRole("status")).toHaveTextContent("Starter query and sample database restored.");
+    expect(screen.queryByText("Asha")).not.toBeInTheDocument();
+    expect(onComplete).not.toHaveBeenCalled();
     expect(sqlMock.createdDatabases[0].close).toHaveBeenCalledTimes(1);
   });
 });
