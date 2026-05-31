@@ -9,8 +9,8 @@ export function CommandLab({ onComplete }: CommandLabProps) {
   const [input, setInput] = useState("DIR");
   const [history, setHistory] = useState<CommandResult[]>([]);
 
-  function submitCommand() {
-    const result = runCommand(input);
+  function submitCommand(commandText = input) {
+    const result = runCommand(commandText);
     setHistory((items) => [result, ...items].slice(0, 6));
 
     if (result.kind === "success") {
@@ -27,12 +27,13 @@ export function CommandLab({ onComplete }: CommandLabProps) {
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
+              event.preventDefault();
               submitCommand();
             }
           }}
           value={input}
         />
-        <button className="primary-button" onClick={submitCommand} type="button">
+        <button className="primary-button" onClick={() => submitCommand()} type="button">
           Run
         </button>
       </div>
@@ -41,8 +42,20 @@ export function CommandLab({ onComplete }: CommandLabProps) {
           <p>Try DIR, VER, DATE, ls, pwd, or cp.</p>
         ) : (
           history.map((item, index) => (
-            <article className={item.kind} key={`${item.command}-${index}`}>
-              <strong>&gt; {item.command}</strong>
+            <article
+              aria-label={`${item.command || "Empty command"} ${item.kind} result`}
+              className={item.kind}
+              key={`${item.command}-${index}`}
+            >
+              <button
+                aria-label={`Reuse ${item.command || "empty command"}`}
+                className="history-command"
+                onClick={() => setInput(item.command)}
+                type="button"
+              >
+                &gt; {item.command || "(empty)"}
+              </button>
+              <span className="result-status">{item.kind}</span>
               <pre>{item.output}</pre>
             </article>
           ))

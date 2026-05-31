@@ -356,6 +356,9 @@ th {
 
 .terminal-output article {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) auto;
   padding: 8px 0;
 }
 
@@ -364,12 +367,39 @@ th {
 }
 
 .terminal-output pre {
+  grid-column: 1 / -1;
   margin: 6px 0 0;
   white-space: pre-wrap;
 }
 
 .terminal-output .error pre {
   color: #ffd0a6;
+}
+
+.history-command {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0;
+  text-align: left;
+}
+
+.history-command:hover,
+.history-command:focus-visible {
+  color: #b5f6ff;
+  text-decoration: underline;
+}
+
+.result-status {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  text-transform: uppercase;
 }
 
 @media (max-width: 900px) {
