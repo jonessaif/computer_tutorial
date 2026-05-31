@@ -22,16 +22,21 @@ export function Sidebar({ units, selectedConceptId, onSelectConcept }: SidebarPr
             <h2>
               {index + 1}. {unit.title}
             </h2>
-            {unit.concepts.map((concept) => (
-              <button
-                className={concept.id === selectedConceptId ? "concept-link active" : "concept-link"}
-                key={concept.id}
-                onClick={() => onSelectConcept(unit.id, concept.id)}
-                type="button"
-              >
-                {concept.title}
-              </button>
-            ))}
+            {unit.concepts.map((concept) => {
+              const isSelected = concept.id === selectedConceptId;
+
+              return (
+                <button
+                  aria-current={isSelected ? "page" : undefined}
+                  className={isSelected ? "concept-link active" : "concept-link"}
+                  key={concept.id}
+                  onClick={() => onSelectConcept(unit.id, concept.id)}
+                  type="button"
+                >
+                  {concept.title}
+                </button>
+              );
+            })}
           </section>
         ))}
       </nav>

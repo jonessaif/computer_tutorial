@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ConceptPanel } from "./components/ConceptPanel";
 import { ProgressSummary } from "./components/ProgressSummary";
 import { Sidebar } from "./components/Sidebar";
@@ -21,10 +21,13 @@ export default function App() {
     []
   );
 
+  useEffect(() => {
+    setProgress(markConceptStudied(selectedConcept.id));
+  }, [selectedConcept.id]);
+
   function handleSelectConcept(unitId: string, conceptId: string) {
     setSelectedUnitId(unitId);
     setSelectedConceptId(conceptId);
-    setProgress(markConceptStudied(conceptId));
   }
 
   return (

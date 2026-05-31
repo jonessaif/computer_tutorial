@@ -8,7 +8,7 @@ export function ConceptPanel({ concept }: ConceptPanelProps) {
   return (
     <section className="panel concept-panel">
       <p className="eyebrow">Short Notes</p>
-      <h1>{concept.title}</h1>
+      <h2>{concept.title}</h2>
       <p className="summary">{concept.summary}</p>
       <ul className="key-points">
         {concept.keyPoints.map((point) => (
