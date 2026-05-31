@@ -27,4 +27,30 @@ describe("VisualAid", () => {
     expect(screen.getByText(/DIR/i)).toBeInTheDocument();
     expect(screen.getByText(/^FORMAT,/i)).toBeInTheDocument();
   });
+
+  it("renders flow diagrams with numbered step badges", () => {
+    render(<VisualAid concept={findConcept("os-types")} />);
+
+    expect(screen.getByText("OS Evolution And Types")).toBeInTheDocument();
+    expect(screen.getByText("1")).toHaveClass("diagram-step");
+    expect(screen.getByText("No OS")).toBeInTheDocument();
+  });
+
+  it("renders stack diagrams with readable layer labels", () => {
+    render(<VisualAid concept={findConcept("os-basics")} />);
+
+    expect(screen.getByText("OS Control Layers")).toBeInTheDocument();
+    expect(screen.getByText("Application")).toHaveClass("diagram-label");
+    expect(screen.getByText("OS Services")).toHaveClass("diagram-label");
+    expect(screen.queryByText("1")).not.toBeInTheDocument();
+  });
+
+  it("renders relationship diagrams from metadata", () => {
+    render(<VisualAid concept={findConcept("database-dbms")} />);
+
+    expect(screen.getByText("Application, DBMS, And Database")).toBeInTheDocument();
+    expect(screen.getByText("DBMS")).toHaveClass("diagram-label");
+    expect(screen.getByText("Database")).toHaveClass("diagram-label");
+    expect(screen.getByText("Software that manages database operations.")).toBeInTheDocument();
+  });
 });

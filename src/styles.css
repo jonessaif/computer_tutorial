@@ -282,29 +282,45 @@ textarea {
   padding: 12px;
 }
 
-.diagram-item > span {
-  color: #236f65;
+.diagram-label,
+.diagram-step {
   font-weight: 800;
+}
+
+.diagram-label {
+  color: #236f65;
 }
 
 .diagram-item p {
   margin: 0;
 }
 
-.diagram-panel.flow .diagram-item,
-.diagram-panel.stack .diagram-item {
+.diagram-panel.flow .diagram-item {
   align-items: start;
   grid-template-columns: 32px minmax(0, 1fr);
 }
 
-.diagram-panel.flow .diagram-item > span,
-.diagram-panel.stack .diagram-item > span {
+.diagram-panel.flow .diagram-step {
   background: #236f65;
   border-radius: 999px;
   color: #ffffff;
   display: grid;
   min-height: 32px;
   place-items: center;
+}
+
+.diagram-panel.stack .diagram-items {
+  gap: 8px;
+}
+
+.diagram-panel.stack .diagram-item {
+  border-left: 6px solid #2aa995;
+  grid-template-columns: 1fr;
+}
+
+.diagram-panel.stack .diagram-label {
+  color: #102331;
+  font-size: 0.95rem;
 }
 
 table {

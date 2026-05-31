@@ -6,6 +6,7 @@ type VisualAidProps = {
 
 export function VisualAid({ concept }: VisualAidProps) {
   const { diagram } = concept.studyGuide;
+  const isFlow = diagram.kind === "flow";
 
   return (
     <section className={`panel diagram-panel ${diagram.kind}`}>
@@ -16,9 +17,9 @@ export function VisualAid({ concept }: VisualAidProps) {
       <div className="diagram-items">
         {diagram.items.map((item, index) => (
           <article className="diagram-item" key={`${item.label}-${index}`}>
-            <span>{diagram.kind === "flow" ? index + 1 : item.label}</span>
+            <span className={isFlow ? "diagram-step" : "diagram-label"}>{isFlow ? index + 1 : item.label}</span>
             <div>
-              {diagram.kind === "flow" && <strong>{item.label}</strong>}
+              {isFlow && <strong>{item.label}</strong>}
               <p>{item.detail}</p>
             </div>
           </article>
