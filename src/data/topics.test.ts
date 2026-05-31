@@ -118,6 +118,27 @@ describe("topicUnits", () => {
     }
   });
 
+  it("gives every concept a complete exam-focused study guide", () => {
+    const supportedDiagramKinds = new Set(["comparison", "flow", "relationship", "formula", "stack", "command-map"]);
+
+    for (const unit of topicUnits) {
+      for (const concept of unit.concepts) {
+        expect(isNonEmptyString(concept.studyGuide.definition)).toBe(true);
+        expect(isNonEmptyString(concept.studyGuide.remember)).toBe(true);
+        expect(isNonEmptyString(concept.studyGuide.examTip)).toBe(true);
+        expect(isNonEmptyString(concept.studyGuide.commonMistake)).toBe(true);
+        expect(supportedDiagramKinds.has(concept.studyGuide.diagram.kind)).toBe(true);
+        expect(concept.studyGuide.diagram.title.trim()).toBeTruthy();
+        expect(concept.studyGuide.diagram.items.length).toBeGreaterThanOrEqual(2);
+
+        for (const item of concept.studyGuide.diagram.items) {
+          expect(isNonEmptyString(item.label)).toBe(true);
+          expect(isNonEmptyString(item.detail)).toBe(true);
+        }
+      }
+    }
+  });
+
   it("covers required operating system syllabus details", () => {
     const osText = [
       getConceptText("operating-systems", "os-basics"),
