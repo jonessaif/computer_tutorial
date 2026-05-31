@@ -16,6 +16,29 @@ export type Practice = {
   items?: { label: string; value: string }[];
 };
 
+export type DiagramKind = "comparison" | "flow" | "relationship" | "formula" | "stack" | "command-map";
+
+export type DiagramItem = {
+  label: string;
+  detail: string;
+};
+
+export type ConceptDiagram = {
+  kind: DiagramKind;
+  title: string;
+  items: DiagramItem[];
+  formula?: string;
+  example?: string;
+};
+
+export type StudyGuide = {
+  definition: string;
+  remember: string;
+  examTip: string;
+  commonMistake: string;
+  diagram: ConceptDiagram;
+};
+
 export type Concept = {
   id: string;
   title: string;
@@ -25,6 +48,7 @@ export type Concept = {
   example: string;
   practice: Practice;
   quiz: QuizQuestion[];
+  studyGuide: StudyGuide;
 };
 
 export type TopicUnit = {

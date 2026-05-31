@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { ConceptPanel } from "./components/ConceptPanel";
 import { PracticePanel } from "./components/PracticePanel";
 import { ProgressSummary } from "./components/ProgressSummary";
 import { QuizPanel } from "./components/QuizPanel";
 import { Sidebar } from "./components/Sidebar";
+import { StudyGuidePanel } from "./components/StudyGuidePanel";
 import { VisualAid } from "./components/VisualAid";
 import { topicUnits } from "./data/topics";
 import { loadProgress, markConceptStudied, markPracticeCompleted, recordQuizAttempt } from "./utils/progress";
@@ -51,7 +51,7 @@ export default function App() {
           <p>{selectedUnit.summary}</p>
         </div>
         <div className="learning-grid">
-          <ConceptPanel concept={selectedConcept} />
+          <StudyGuidePanel concept={selectedConcept} />
           <VisualAid concept={selectedConcept} />
           <PracticePanel concept={selectedConcept} onComplete={handlePracticeComplete} />
           <QuizPanel questions={selectedConcept.quiz} onAnswered={handleQuizAnswered} />

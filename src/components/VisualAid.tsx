@@ -5,59 +5,23 @@ type VisualAidProps = {
 };
 
 export function VisualAid({ concept }: VisualAidProps) {
-  if (concept.visualType === "diagram") {
-    return (
-      <section className="panel">
-        <p className="eyebrow">Visual Aid</p>
-        <div className="topology-demo">
-          <span>Mesh</span>
-          <span>Star</span>
-          <span>Bus</span>
-          <span>Ring</span>
-        </div>
-      </section>
-    );
-  }
-
-  if (concept.visualType === "timeline") {
-    return (
-      <section className="panel">
-        <p className="eyebrow">Timeline</p>
-        <div className="timeline">
-          <span>No OS</span>
-          <span>Batch</span>
-          <span>Time-sharing</span>
-          <span>GUI</span>
-        </div>
-      </section>
-    );
-  }
-
-  if (concept.visualType === "table") {
-    return (
-      <section className="panel">
-        <p className="eyebrow">Quick Table</p>
-        <table>
-          <tbody>
-            {concept.keyPoints.slice(0, 4).map((point, index) => (
-              <tr key={point}>
-                <th>Point {index + 1}</th>
-                <td>{point}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-    );
-  }
+  const { diagram } = concept.studyGuide;
+  const isFlow = diagram.kind === "flow";
 
   return (
-    <section className="panel">
-      <p className="eyebrow">Memory Cards</p>
-      <div className="card-grid">
-        {concept.keyPoints.map((point) => (
-          <article className="mini-card" key={point}>
-            {point}
+    <section className={`panel diagram-panel ${diagram.kind}`}>
+      <p className="eyebrow">Diagram</p>
+      <h2>{diagram.title}</h2>
+      {diagram.formula && <p className="formula-chip">{diagram.formula}</p>}
+      {diagram.example && <p className="diagram-example">{diagram.example}</p>}
+      <div className="diagram-items">
+        {diagram.items.map((item, index) => (
+          <article className="diagram-item" key={`${item.label}-${index}`}>
+            <span className={isFlow ? "diagram-step" : "diagram-label"}>{isFlow ? index + 1 : item.label}</span>
+            <div>
+              {isFlow && <strong>{item.label}</strong>}
+              <p>{item.detail}</p>
+            </div>
           </article>
         ))}
       </div>

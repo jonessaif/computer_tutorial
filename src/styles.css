@@ -134,7 +134,8 @@ textarea {
 }
 
 .workspace-header h1,
-.concept-panel h2 {
+.concept-panel h2,
+.study-guide-panel h2 {
   margin: 4px 0 8px;
   font-size: clamp(1.6rem, 2rem, 2.3rem);
   letter-spacing: 0;
@@ -185,6 +186,39 @@ textarea {
   margin-bottom: 0;
 }
 
+.definition {
+  color: #30414d;
+  font-size: 1.02rem;
+  margin: 8px 0 0;
+}
+
+.revision-strip {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.revision-strip article {
+  background: #f6fafb;
+  border: 1px solid #dce8eb;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.revision-strip span {
+  color: #236f65;
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.revision-strip p {
+  margin: 6px 0 0;
+}
+
 .card-grid {
   display: grid;
   gap: 10px;
@@ -203,6 +237,90 @@ textarea {
 .timeline {
   display: grid;
   gap: 10px;
+}
+
+.diagram-panel h2 {
+  font-size: 1.2rem;
+  margin: 4px 0 12px;
+}
+
+.formula-chip {
+  background: #102331;
+  border-radius: 8px;
+  color: #ffffff;
+  display: inline-block;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-weight: 800;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+}
+
+.diagram-example {
+  background: #eef7f5;
+  border-left: 4px solid #2aa995;
+  border-radius: 6px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+}
+
+.diagram-items {
+  display: grid;
+  gap: 10px;
+}
+
+.diagram-panel.comparison .diagram-items,
+.diagram-panel.command-map .diagram-items {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.diagram-item {
+  background: #f6fafb;
+  border: 1px solid #dce8eb;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.diagram-label,
+.diagram-step {
+  font-weight: 800;
+}
+
+.diagram-label {
+  color: #236f65;
+}
+
+.diagram-item p {
+  margin: 0;
+}
+
+.diagram-panel.flow .diagram-item {
+  align-items: start;
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+
+.diagram-panel.flow .diagram-step {
+  background: #236f65;
+  border-radius: 999px;
+  color: #ffffff;
+  display: grid;
+  min-height: 32px;
+  place-items: center;
+}
+
+.diagram-panel.stack .diagram-items {
+  gap: 8px;
+}
+
+.diagram-panel.stack .diagram-item {
+  border-left: 6px solid #2aa995;
+  grid-template-columns: 1fr;
+}
+
+.diagram-panel.stack .diagram-label {
+  color: #102331;
+  font-size: 0.95rem;
 }
 
 table {
@@ -412,7 +530,13 @@ th {
   }
 
   .learning-grid,
-  .progress-strip {
+  .progress-strip,
+  .revision-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .diagram-panel.comparison .diagram-items,
+  .diagram-panel.command-map .diagram-items {
     grid-template-columns: 1fr;
   }
 
