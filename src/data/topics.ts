@@ -158,12 +158,13 @@ export const topicUnits: TopicUnit[] = [
           "Multiprogramming keeps several programs in memory so the CPU can switch work when one program waits.",
           "Spooling stores input or output jobs in a queue, commonly for printers and batch processing devices.",
           "Time-sharing systems provide interactive multitasking.",
-          "Real-time systems respond within strict time limits.",
+          "Hard real-time systems must meet strict deadlines; missing one can cause system failure.",
+          "Soft real-time systems prefer quick response, but an occasional delay mainly reduces quality.",
           "Parallel systems use tightly coupled processors.",
           "Distributed systems use loosely coupled computers connected by a network."
         ],
         visualType: "timeline",
-        example: "Airbag control is a hard real-time example because late response can be dangerous.",
+        example: "Airbag control is hard real-time; video streaming is soft real-time because delay affects quality but is not usually dangerous.",
         practice: {
           type: "matching",
           prompt: "Match OS types with their defining features.",
@@ -337,14 +338,14 @@ export const topicUnits: TopicUnit[] = [
         summary: "DOS commands help manage files, folders, and system information.",
         keyPoints: [
           "Internal commands are built into the command interpreter.",
-          "Common internal commands include DIR, CLS, COPY, CD, MD, RD, DEL, TYPE, and VER.",
-          "DIR lists files and folders, CLS clears the screen, and VER shows the DOS version.",
+          "Common internal commands include DIR, CLS, COPY, CD, MD, RD, DEL, TYPE, VER, TIME, and DATE.",
+          "DIR lists files and folders, CLS clears the screen, VER shows the DOS version, TIME shows or sets time, and DATE shows or sets date.",
           "COPY copies files, CD changes directories, MD creates directories, RD removes directories, DEL deletes files, and TYPE displays file contents.",
           "External commands are separate executable utilities.",
           "Common external commands include FORMAT, CHKDSK, ATTRIB, XCOPY, and UNDELETE."
         ],
         visualType: "simulator",
-        example: "DIR shows directory contents; XCOPY copies directory trees; CHKDSK checks disk status.",
+        example: "DIR shows directory contents; TIME and DATE show system time/date; XCOPY copies directory trees.",
         practice: {
           type: "command",
           prompt: "Try safe DOS commands and classify them as internal or external."

@@ -72,7 +72,9 @@ class LearningSqlDatabase implements SqlDatabase {
     }
 
     if (/^(CREATE|ALTER|DROP|UPDATE|DELETE)\b/i.test(normalized)) {
-      return [];
+      throw new Error(
+        "This learning lab explains DDL and DML, but only runs SELECT * FROM students and simple INSERT examples."
+      );
     }
 
     throw new Error("This learning lab supports SELECT * FROM students and simple INSERT examples.");

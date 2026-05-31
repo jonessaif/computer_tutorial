@@ -50,6 +50,20 @@ describe("SqlLab", () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 
+  it("does not claim unsupported DDL and DML commands were executed", async () => {
+    const onComplete = vi.fn();
+    render(<SqlLab onComplete={onComplete} />);
+
+    fireEvent.change(screen.getByLabelText("SQL editor"), {
+      target: { value: "DELETE FROM students;" }
+    });
+    await userEvent.click(screen.getByRole("button", { name: "Run SQL" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("only runs SELECT");
+    expect(screen.queryByText("Command completed.")).not.toBeInTheDocument();
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
   it("resets the editor and database back to seed data", async () => {
     render(<SqlLab onComplete={vi.fn()} />);
 
