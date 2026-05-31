@@ -63,8 +63,20 @@ class LearningSqlDatabase implements SqlDatabase {
       return [];
     }
 
-    if (/^SELECT\s+\*\s+FROM\s+students$/i.test(normalized)) {
-      return [{ columns: ["id", "name", "course"], values: this.rows }];
+    const selectMatch = normalized.match(
+      /^SELECT\s+\*\s+FROM\s+students(?:\s+WHERE\s+(id|name|course)\s*=\s*(?:"([^"]*)"|'([^']*)'|(\d+)))?$/i
+    );
+
+    if (selectMatch) {
+      const [, column, doubleQuotedValue, singleQuotedValue, numericValue] = selectMatch;
+      const value = doubleQuotedValue ?? singleQuotedValue ?? numericValue;
+      const columnIndexes = { id: 0, name: 1, course: 2 } as const;
+      const columnKey = column?.toLowerCase() as keyof typeof columnIndexes | undefined;
+      const values = column
+        ? this.rows.filter((row) => String(row[columnIndexes[columnKey!]]) === value)
+        : this.rows;
+
+      return [{ columns: ["id", "name", "course"], values }];
     }
 
     if (/^SELECT\s+FROM\b/i.test(normalized)) {
@@ -73,11 +85,13 @@ class LearningSqlDatabase implements SqlDatabase {
 
     if (/^(CREATE|ALTER|DROP|UPDATE|DELETE)\b/i.test(normalized)) {
       throw new Error(
-        "This learning lab explains DDL and DML, but only runs SELECT * FROM students and simple INSERT examples."
+        "This learning lab explains DDL and DML, but only runs SELECT * FROM students with optional WHERE filters and simple INSERT examples."
       );
     }
 
-    throw new Error("This learning lab supports SELECT * FROM students and simple INSERT examples.");
+    throw new Error(
+      "This learning lab supports SELECT * FROM students, optional WHERE filters on id/name/course, and simple INSERT examples."
+    );
   }
 }
 

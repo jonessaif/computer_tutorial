@@ -17,6 +17,22 @@ describe("SqlLab", () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
+  it("filters students with a simple WHERE name condition", async () => {
+    const onComplete = vi.fn();
+    render(<SqlLab onComplete={onComplete} />);
+
+    fireEvent.change(screen.getByLabelText("SQL editor"), {
+      target: { value: 'SELECT * FROM students where name = "Asha";' }
+    });
+    await userEvent.click(screen.getByRole("button", { name: "Run SQL" }));
+
+    expect(screen.getByText("Asha")).toBeInTheDocument();
+    expect(screen.queryByText("Ravi")).not.toBeInTheDocument();
+    expect(screen.queryByText("Meena")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("SQL ran successfully.");
+    expect(onComplete).toHaveBeenCalledTimes(1);
+  });
+
   it("persists inserted rows between successful runs", async () => {
     const onComplete = vi.fn();
     render(<SqlLab onComplete={onComplete} />);
